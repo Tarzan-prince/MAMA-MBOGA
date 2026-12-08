@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: Arial; background: #f2f7f2; padding: 10px; margin: 0; }
+  .header { background: #2E7D32; color: white; padding: 18px; border-radius: 15px; text-align: center; }
+  .header p { margin: 5px; font-size: 14px; }
+  .item { background: white; padding: 12px; margin-top: 10px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; }
+  .item b { font-size: 16px; }
+  .item span { color: #666; font-size: 13px; }
+  .price { color: #2E7D32; font-weight: bold; }
+  button { background: #2E7D32; color: white; border: none; padding: 10px 14px; border-radius: 10px; font-size: 14px; font-weight: bold; }
+  .cart { background: white; padding: 15px; margin-top: 15px; border-radius: 15px; position: sticky; bottom: 10px; border: 2px solid #2E7D32; }
+  input, select { width: 100%; padding: 12px; margin-top: 8px; border: 1px solid #ddd; border-radius: 10px; font-size: 16px; box-sizing: border-box; }
+  .checkout { background: #FF9800; width: 100%; padding: 14px; margin-top: 10px; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h2 style="margin:0;">🥬 Githurai Fresh</h2>
+  <p>Mama Mboga + Shop Delivery • Ruiru • Kahawa • Zimmerman</p>
+  <p>Delivery in 30 mins • Ksh 100</p>
+</div>
+
+<div id="items"></div>
+
+<div class="cart">
+  <h3 style="margin:0;">🛒 Your Basket</h3>
+  <p id="cartList">Basket iko empty bado</p>
+  <b id="total">Total: Ksh 0</b>
+
+  <input id="name" placeholder="Your Name e.g. Mary W.">
+  <input id="phone" placeholder="Your Phone e.g. 0712345678">
+  <select id="location">
+    <option>Ruiru</option>
+    <option>Githurai</option>
+    <option>Kahawa</option>
+    <option>Zimmerman</option>
+    <option>Juja</option>
+  </select>
+
+  <button class="checkout" onclick="checkout()">Checkout & Pay with M-Pesa</button>
+  <p style="font-size:12px; color:#666; text-align:center;">Pay to Till No: 123456 - Githurai Fresh</p>
+</div>
+
+<script>
+let products = [
+  { name: "Nyanya", unit: "1 kg", price: 120, emoji: "🍅" },
+  { name: "Kitunguu", unit: "1 kg", price: 150, emoji: "🧅" },
+  { name: "Sukuma Wiki", unit: "1 bunch", price: 50, emoji: "🥬" },
+  { name: "Waru", unit: "1 kg", price: 100, emoji: "🥔" },
+  { name: "Carrots", unit: "1 kg", price: 100, emoji: "🥕" },
+  { name: "Cabbage", unit: "1 pc", price: 80, emoji: "🥦" },
+  { name: "Maziwa", unit: "500ml", price: 70, emoji: "🥛" },
+  { name: "Mkate", unit: "400g", price: 60, emoji: "🍞" },
+  { name: "Mayai", unit: "Tray 30", price: 450, emoji: "🥚" },
+  { name: "Mafuta", unit: "1 Litre", price: 350, emoji: "🛢️" }
+];
+
+let cart = [];
+
+let itemsDiv = document.getElementById('items');
+products.forEach((p, i) => {
+  itemsDiv.innerHTML += `
+    <div class="item">
+      <div><b>${p.emoji} ${p.name}</b><br><span>${p.unit}</span><br><span class="price">Ksh ${p.price}</span></div>
+      <button onclick="addToCart(${i})">+ Add</button>
+    </div>
+  `;
+});
+
+function addToCart(i) {
+  cart.push(products[i]);
+  updateCart();
+}
+
+function updateCart() {
+  let list = "";
+  let total = 0;
+  cart.forEach(c => {
+    list += c.emoji + " " + c.name + " - Ksh " + c.price + "<br>";
+    total += c.price;
+  });
+  if(cart.length == 0) list = "Basket iko empty bado";
+  document.getElementById('cartList').innerHTML = list;
+  document.getElementById('total').innerText = "Total: Ksh " + total + " + Delivery Ksh 100 = Ksh " + (total + 100);
+}
+
+function checkout() {
+  let name = document.getElementById('name').value;
+  let phone = document.getElementById('phone').value;
+  let loc = document.getElementById('location').value;
+  if(cart.length == 0) { alert("Add kitu kwa basket kwanza!"); return; }
+  if(name == "" || phone == "") { alert("Weka Jina na Namba ya simu kwanza!"); return; }
+
+  let total = 0;
+  let orderText = "";
+  cart.forEach(c => { orderText += c.name + " (Ksh " + c.price + "), "; total += c.price; });
+  let grand = total + 100;
+
+  let msg = "Hi Githurai Fresh! New Order 🛒\nName: " + name + "\nPhone: " + phone + "\nLocation: " + loc + "\nOrder: " + orderText + "\nTotal + Delivery: Ksh " + grand + "\nI will pay via M-Pesa Till 123456";
+
+  alert("Order Received! ✅\n\n" + msg);
+
+  let mamaNumber = "254700000000";
+  window.open("https://wa.me/" + mamaNumber + "?text=" + encodeURIComponent(msg));
+}
+</script>
+
+</body>
+</html>
