@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: Arial; background: #FFF3E0; padding: 10px; margin: 0; }
+  .header { background: #E65100; color: white; padding: 18px; border-radius: 15px; text-align: center; }
+  .job { background: white; padding: 15px; margin-top: 10px; border-radius: 15px; border-left: 5px solid #E65100; }
+  .job.picked { border-left-color: #2E7D32; }
+  .job.done { border-left-color: #999; opacity: 0.6; }
+  button { border: none; padding: 12px 14px; border-radius: 10px; font-weight: bold; margin-top: 8px; margin-right: 5px; width: 100%; font-size: 15px; }
+  .pickup { background: #FF9800; color: white; }
+  .deliver { background: #2E7D32; color: white; }
+  .nav { background: #2196F3; color: white; }
+  .back { background: #eee; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h2 style="margin:0;">🛵 Rider - Kevin Rider</h2>
+  <p>Githurai Fresh • Leo - Tuesday 8 Dec</p>
+  <p>💰 Leo ume-earn: <b id="earn">Ksh 0</b></p>
+</div>
+
+<h3>Deliveries Zako Leo:</h3>
+<div id="jobs"></div>
+
+<button class="back" onclick="window.location.href='dashboard.html'">← Back to Mama Dashboard</button>
+
+<script>
+let jobs = [
+  { id: 1, customer: "Mary W.", from: "Mama Njoroge - Githurai Market Stall 12", to: "Ruiru - Plot 45, Near Ruiru Town", items: "Nyanya 1kg + Sukuma 2", pay: 100, status: "Ready for Pickup" },
+  { id: 2, customer: "Kevin M.", from: "Mama Njoroge - Githurai Market Stall 12", to: "Kahawa - Kahawa West, Block C", items: "Waru 2kg + Carrots + Mkate", pay: 100, status: "Ready for Pickup" },
+  { id: 3, customer: "Auntie Jane", from: "Mama Njoroge - Githurai Market Stall 12", to: "Zimmerman - Zimmerman Estate Gate 2", items: "Mayai + Maziwa + Cabbage", pay: 100, status: "Delivered" }
+];
+
+let earned = 100;
+
+function showJobs() {
+  let div = document.getElementById('jobs');
+  div.innerHTML = "";
+  jobs.forEach((j, i) => {
+    div.innerHTML += `
+      <div class="job ${j.status=='Delivered' ? 'done' : ''} ${j.status=='Picked Up' ? 'picked' : ''}">
+        <b>Delivery #${j.id} - ${j.customer}</b> - ${j.status}<br>
+        <span>📦 Chukua: ${j.from}</span><br>
+        <span>📍 Peleka: ${j.to}</span><br>
+        <span>🛒 ${j.items}</span><br>
+        <b style="color:#E65100;">Delivery Fee: Ksh ${j.pay}</b><br>
+        ${j.status=='Ready for Pickup' ? `<button class="pickup" onclick="pickup(${i})">📦 I Have Picked Up</button>` : ''}
+        ${j.status=='Picked Up' ? `<button class="nav" onclick="alert('Opening Map to ${j.to}...')">🗺️ Open Map</button><button class="deliver" onclick="deliver(${i})">✅ Delivered</button>` : ''}
+        ${j.status=='Delivered' ? `<p>✅ Done - Ksh ${j.pay} added</p>` : ''}
+      </div>
+    `;
+  });
+  document.getElementById('earn').innerText = "Ksh " + earned;
+}
+
+function pickup(i) {
+  jobs[i].status = "Picked Up";
+  alert("Ume-pick Order #" + jobs[i].id + " ya " + jobs[i].customer + ". Sasa peleka kwa " + jobs[i].to);
+  showJobs();
+}
+
+function deliver(i) {
+  jobs[i].status = "Delivered";
+  earned += jobs[i].pay;
+  alert("Delivered! ✅ Ume-earn Ksh " + jobs[i].pay + ". Total leo: Ksh " + earned);
+  showJobs();
+}
+
+showJobs();
+</script>
+
+</body>
+</html>
