@@ -9,13 +9,13 @@
   "icons": [
     {
       "src": "IMG-20261208-WA0738.jpg",
-      "sizes": "any",
+      "sizes": "192x192",
       "type": "image/jpeg",
       "purpose": "any"
     },
     {
       "src": "IMG-20261208-WA0738.jpg",
-      "sizes": "any",
+      "sizes": "512x512",
       "type": "image/jpeg",
       "purpose": "any"
     }
